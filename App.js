@@ -5,6 +5,7 @@ import { StatusBar } from "expo-status-bar";
 import Home from "./screens/Home";
 import About from "./screens/About";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
+import CustomDrawerComponent from "./component/CustomDrawerComponent";
 const Drawer = createDrawerNavigator();
 
 export default function App() {
@@ -13,7 +14,12 @@ export default function App() {
       <StatusBar style="auto" />
       <NavigationContainer>
         <Drawer.Navigator
+          drawerContent={(props) => <CustomDrawerComponent {...props} />}
           screenOptions={{
+            drawerContentStyle: {
+              // backgroundColor: "#000",
+            },
+            // drawerPosition: "right",
             drawerType: "slide",
             drawerItemStyle: {
               borderRadius: 0,
