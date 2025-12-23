@@ -1,20 +1,81 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet } from "react-native";
+import { createDrawerNavigator } from "@react-navigation/drawer";
+import { NavigationContainer } from "@react-navigation/native";
+import { StatusBar } from "expo-status-bar";
+import Home from "./screens/Home";
+import About from "./screens/About";
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
+const Drawer = createDrawerNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+    <>
       <StatusBar style="auto" />
-    </View>
+      <NavigationContainer>
+        <Drawer.Navigator
+          screenOptions={{
+            drawerType: "slide",
+            drawerItemStyle: {
+              borderRadius: 0,
+            },
+            // drawerActiveBackgroundColor: "#f4511e",
+            // drawerActiveTintColor: "#fff",
+            // headerStyle: {
+            //   backgroundColor: "#f4511e",
+            // },
+            headerTintColor: "#fff",
+            headerTitleStyle: {
+              fontWeight: "bold",
+            },
+          }}
+        >
+          <Drawer.Screen
+            options={{
+              drawerIcon: ({ focused, color, size }) => (
+                <MaterialCommunityIcons name="home" size={size} color={color} />
+              ),
+              drawerActiveBackgroundColor: "#f4511e",
+              drawerActiveTintColor: "#fff",
+              headerStyle: {
+                backgroundColor: "#f4511e",
+              },
+              drawerLabel: "Welcome Screen",
+              headerTitle: "Home Page",
+            }}
+            name="Home"
+            component={Home}
+          />
+          <Drawer.Screen
+            options={{
+              drawerIcon: ({ focused, color, size }) => (
+                <MaterialCommunityIcons
+                  name="information"
+                  size={size}
+                  color={color}
+                />
+              ),
+              drawerActiveBackgroundColor: "#5e1ef4ff",
+              drawerActiveTintColor: "#fff",
+              headerStyle: {
+                backgroundColor: "#5e1ef4ff",
+              },
+              drawerLabel: "About Screen",
+              headerTitle: "About Page",
+            }}
+            name="About"
+            component={About}
+          />
+        </Drawer.Navigator>
+      </NavigationContainer>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
